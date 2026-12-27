@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naila Shafi’a Indraswari Prianto — Portofolio</title>
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: "#0d0d0d",
+            charcoal: "#141414",
+            cream: "#f4efe6",
+            sand: "#dfd5c5",
+            muted: "#a8a095",
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', "Georgia", "serif"],
+            sans: ['"Inter"', "system-ui", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0d0d0d;
+      color: #f4efe6;
+      font-family: "Inter", sans-serif;
+    }
+
+    /* Layer Foto Latar Belakang Transparan (Subtle) */
+    .section-bg {
+      position: relative;
+      overflow: hidden;
+    }
+    .section-bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.75; /* Naikkan jadi 0.35 - 0.50 sesuai selera */
+      filter: grayscale(100%) contrast(1.05);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .section-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(13, 13, 13, 0.70) 0%,
+        rgba(13, 13, 13, 0.50) 50%,
+        rgba(13, 13, 13, 0.78) 100%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+    .section-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d0d0d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2b2926;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #47433c;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sand selection:text-obsidian">
+
+  <!-- ================= NAVBAR ================= -->
+  <header
+    class="fixed top-0 left-0 right-0 z-50 border-b border-sand/10 bg-obsidian/80 backdrop-blur-md"
+  >
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a
+        href="#hero"
+        class="font-serif text-lg font-semibold tracking-wide text-cream transition hover:text-sand"
+      >
+        Naila Shafi’a I.P
+      </a>
+
+      <nav class="hidden items-center gap-8 text-xs tracking-[0.2em] text-muted uppercase md:flex">
+        <a href="#tentang" class="transition hover:text-cream">Tentang</a>
+        <a href="#keahlian" class="transition hover:text-cream">Keahlian</a>
+        <a href="#karya" class="transition hover:text-cream">Karya</a>
+        <a href="#pengalaman" class="transition hover:text-cream">Pengalaman</a>
+        <a
+          href="#kontak"
+          class="rounded-full border border-sand/30 px-5 py-2 text-cream transition hover:border-cream hover:bg-cream hover:text-obsidian"
+        >
+          Kontak
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobileMenuBtn"
+        class="rounded-md border border-sand/20 px-3 py-1.5 text-xs uppercase tracking-widest text-cream md:hidden"
+        aria-label="Buka Menu"
+      >
+        Menu
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div
+      id="mobileMenu"
+      class="hidden border-t border-sand/10 bg-obsidian/95 px-6 py-4 md:hidden"
+    >
+      <div class="flex flex-col gap-4 text-xs uppercase tracking-[0.2em] text-muted">
+        <a href="#tentang" class="mobile-link hover:text-cream">Tentang</a>
+        <a href="#keahlian" class="mobile-link hover:text-cream">Keahlian</a>
+        <a href="#karya" class="mobile-link hover:text-cream">Karya</a>
+        <a href="#pengalaman" class="mobile-link hover:text-cream">Pengalaman</a>
+        <a href="#kontak" class="mobile-link text-cream">Kontak</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section
+    id="hero"
+    class="section-bg flex min-h-screen items-center pt-24 pb-16"
+  >
+    <!-- Ganti src dengan foto kamu nanti, misalnya assets/foto-hero.jpg -->
+    <img src="assets/foto-bg.jpg" alt="" class="section-bg-photo" onerror="this.style.display='none'" />
+    <div class="section-bg-overlay"></div>
+
+    <div class="section-content mx-auto w-full max-w-6xl px-6">
+      <div class="max-w-3xl">
+        <p class="mb-6 flex items-center gap-3 text-xs tracking-[0.25em] text-sand uppercase">
+          <span class="inline-block h-px w-8 bg-sand/60"></span>
+          Portofolio • Yogyakarta, Indonesia
+        </p>
+
+        <!-- Font "Indraswari Prianto" disamakan tegak dengan "Naila Shafi'a" -->
+        <h1
+          class="font-serif text-5xl leading-[1.08] font-medium tracking-tight text-cream sm:text-6xl md:text-7xl"
+        >
+          Naila Shafi’a<br />
+          Indraswari Prianto
+        </h1>
+
+        <p class="mt-6 text-xs tracking-[0.22em] text-sand/90 uppercase">
+          Manajemen Teknik Studio Produksi &nbsp;|&nbsp; Audiovisual &amp; Creative
+        </p>
+
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-muted">
+          Menghubungkan kepekaan visual kreatif dengan ketelitian teknis studio—dari
+          penataan pencahayaan dasar, koordinasi produksi, hingga penyutradaraan dan
+          penulisan naskah.
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <a
+            href="#karya"
+            class="rounded-full bg-cream px-7 py-3 text-sm font-medium text-obsidian transition hover:bg-sand"
+          >
+            Lihat Karya
+          </a>
+          <a
+            href="#kontak"
+            class="rounded-full border border-sand/30 px-7 py-3 text-sm font-medium text-cream transition hover:border-cream"
+          >
+            Hubungi Saya
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 01 / TENTANG SAYA ================= -->
+  <section id="tentang" class="section-bg border-t border-sand/10 py-24">
+    <img src="assets/foto-bg.jpg" alt="" class="section-bg-photo" onerror="this.style.display='none'" />
+    <div class="section-bg-overlay"></div>
+
+    <div class="section-content mx-auto max-w-6xl px-6">
+      <div class="grid gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <p class="text-xs tracking-[0.25em] text-sand uppercase">01 / Tentang Saya</p>
+          <h2 class="mt-4 font-serif text-4xl leading-tight text-cream sm:text-5xl">
+            Di balik layar, merangkai <span class="italic text-sand">cerita &amp; teknis</span> produksi.
+          </h2>
+        </div>
+
+        <div class="space-y-6 lg:col-span-7">
+          <p class="text-base leading-relaxed text-cream/90">
+            Saya adalah mahasiswa Semester 5 Program Studi
+            <strong class="font-medium text-cream">Manajemen Teknik Studio Produksi</strong>
+            di Sekolah Tinggi Multi Media “MMTC” Yogyakarta yang memiliki ketertarikan
+            mendalam pada dunia produksi audiovisual, penyiaran, serta operasional teknis studio.
+          </p>
+          <p class="text-base leading-relaxed text-muted">
+            Berangkat dari latar belakang kreatif dan pengalaman praktik di berbagai format
+            produksi kampus—mulai dari FTV, <em>variety show</em>, <em>podcast radio</em>, hingga
+            iklan layanan masyarakat—saya terbiasa bekerja kolaboratif, rapi dalam persiapan
+            teknis dasar, serta terbuka untuk terus mempelajari standar penyiaran profesional.
+          </p>
+
+          <div class="grid gap-4 pt-4 sm:grid-cols-2">
+            <div class="rounded-2xl border border-sand/15 bg-charcoal/80 p-6 backdrop-blur-sm">
+              <p class="text-[11px] tracking-[0.2em] text-sand/80 uppercase">Pendidikan Saat Ini</p>
+              <h3 class="mt-2 font-serif text-xl text-cream">STMM “MMTC” Yogyakarta</h3>
+              <p class="mt-1 text-sm text-muted">Manajemen Teknik Studio Produksi • Semester 5</p>
+              <span class="mt-4 inline-block rounded-full border border-sand/20 px-3 py-1 text-xs text-sand">
+                IPK 3.67
+              </span>
+            </div>
+
+            <div class="rounded-2xl border border-sand/15 bg-charcoal/80 p-6 backdrop-blur-sm">
+              <p class="text-[11px] tracking-[0.2em] text-sand/80 uppercase">Pendidikan Sebelumnya</p>
+              <h3 class="mt-2 font-serif text-xl text-cream">SMKN 11 Bandung</h3>
+              <p class="mt-1 text-sm text-muted">
+                Desain Komunikasi dan Visual (2021–2024)
+              </p>
+              <span class="mt-4 inline-block rounded-full border border-sand/20 px-3 py-1 text-xs text-sand">
+                Bandung, Jawa Barat
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02 / KEAHLIAN ================= -->
+  <section id="keahlian" class="section-bg border-t border-sand/10 py-24">
+    <img src="assets/foto-bg.jpg" alt="" class="section-bg-photo" onerror="this.style.display='none'" />
+    <div class="section-bg-overlay"></div>
+
+    <div class="section-content mx-auto max-w-6xl px-6">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <p class="text-xs tracking-[0.25em] text-sand uppercase">02 / Keahlian</p>
+          <h2 class="mt-4 font-serif text-4xl text-cream sm:text-5xl">
+            Kreatif <span class="italic text-sand">&amp;</span> Teknis
+          </h2>
+        </div>
+        <p class="max-w-md text-sm leading-relaxed text-muted">
+          Kombinasi pendekatan artistik dan kesiapan teknis dasar untuk mendukung alur
+          kerja produksi audiovisual dari praproduksi hingga pelaksanaan di set.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        <!-- Kartu Kreatif -->
+        <div class="rounded-2xl border border-sand/15 bg-charcoal/80 p-8 backdrop-blur-sm">
+          <div class="flex items-center justify-between border-b border-sand/10 pb-4">
+            <h3 class="font-serif text-2xl text-cream">Kreatif</h3>
+            <span class="text-xs tracking-widest text-sand/70">01</span>
+          </div>
+
+          <div class="mt-6 flex flex-wrap gap-2.5">
+            <span class="rounded-full border border-sand/25 px-4 py-1.5 text-xs text-cream">Directing</span>
+            <span class="rounded-full border border-sand/25 px-4 py-1.5 text-xs text-cream">Script Writing</span>
+            <span class="rounded-full border border-sand/25 px-4 py-1.5 text-xs text-cream">Producerial</span>
+            <span class="rounded-full border border-sand/25 px-4 py-1.5 text-xs text-cream">UI/UX Design</span>
+            <span class="rounded-full border border-sand/25 px-4 py-1.5 text-xs text-cream">Website Design</span>
+            <span class="rounded-full border border-sand/25 px-4 py-1.5 text-xs text-cream">Mobile Photography</span>
+            <span class="rounded-full border border-sand/25 px-4 py-1.5 text-xs text-cream">Mobile Videography</span>
+            <span class="rounded-full border border-sand/25 px-4 py-1.5 text-xs text-cream">Desain Grafis</span>
+          </div>
+
+          <div class="mt-8 border-t border-sand/10 pt-5">
+            <p class="mb-3 text-[11px] tracking-[0.2em] text-sand/80 uppercase">Software &amp; Tools</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-md bg-obsidian/70 px-3 py-1 text-xs text-muted">Canva</span>
+              <span class="rounded-md bg-obsidian/70 px-3 py-1 text-xs text-muted">Figma</span>
+              <span class="rounded-md bg-obsidian/70 px-3 py-1 text-xs text-muted">GitHub</span>
+              <span class="rounded-md bg-obsidian/70 px-3 py-1 text-xs text-muted">Visual Studio Code</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu Teknis -->
+        <div class="rounded-2xl border border-sand/15 bg-charcoal/80 p-8 backdrop-blur-sm">
+          <div class="flex items-center justify-between border-b border-sand/10 pb-4">
+            <h3 class="font-serif text-2xl text-cream">Teknis</h3>
+            <span class="text-xs tracking-widest text-sand/70">02</span>
+          </div>
+
+          <ul class="mt-6 space-y-5 text-sm leading-relaxed text-muted">
+            <li class="flex gap-3">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sand"></span>
+              <span>
+                <strong class="font-medium text-cream">Basic Studio Lighting Setup</strong> —
+                instalasi <em>lighting stand</em> &amp; <em>fixture</em>, pengaturan posisi dasar pencahayaan, serta koneksi kabel dan sumber daya listrik.
+              </span>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sand"></span>
+              <span>
+                <strong class="font-medium text-cream">Basic Camera Handling &amp; Mobile Photography</strong> —
+                pemahaman dasar pengoperasian kamera untuk produksi dokumenter/video serta pengambilan gambar perangkat mobile.
+              </span>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sand"></span>
+              <span>
+                <strong class="font-medium text-cream">Audiovisual &amp; Basic Video Production</strong> —
+                mendukung kelancaran teknis dan alur kerja produksi audiovisual dari praproduksi hingga pelaksanaan di set.
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 / KARYA PILIHAN ================= -->
+  <section id="karya" class="section-bg border-t border-sand/10 py-24">
+    <img src="assets/foto-bg.jpg" alt="" class="section-bg-photo" onerror="this.style.display='none'" />
+    <div class="section-bg-overlay"></div>
+
+    <div class="section-content mx-auto max-w-6xl px-6">
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div>
+          <p class="text-xs tracking-[0.25em] text-sand uppercase">03 / Karya Pilihan</p>
+          <h2 class="mt-4 font-serif text-4xl text-cream sm:text-5xl">
+            Selected <span class="italic text-sand">Works</span>
+          </h2>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap gap-2" id="filterButtons">
+          <button
+            data-filter="semua"
+            class="filter-btn rounded-full bg-cream px-5 py-2 text-[11px] font-medium tracking-[0.15em] text-obsidian uppercase transition"
+          >
+            Semua
+          </button>
+          <button
+            data-filter="teknis"
+            class="filter-btn rounded-full border border-sand/25 px-5 py-2 text-[11px] tracking-[0.15em] text-cream uppercase transition hover:border-cream"
+          >
+            Lighting &amp; Teknis
+          </button>
+          <button
+            data-filter="kreatif"
+            class="filter-btn rounded-full border border-sand/25 px-5 py-2 text-[11px] tracking-[0.15em] text-cream uppercase transition hover:border-cream"
+          >
+            Directing &amp; Scriptwriting
+          </button>
+          <button
+            data-filter="digital"
+            class="filter-btn rounded-full border border-sand/25 px-5 py-2 text-[11px] tracking-[0.15em] text-cream uppercase transition hover:border-cream"
+          >
+            UI/UX &amp; Web
+          </button>
+        </div>
+      </div>
+
+      <!-- Container Kartu Karya (sudah terpisah dari baris judul & filter) -->
+      <div id="projectsGrid" class="mt-12 grid gap-6 md:grid-cols-2"></div>
+    </div>
+  </section>
+
+  <!-- ================= 04 / PENGALAMAN ORGANISASI ================= -->
+  <section id="pengalaman" class="section-bg border-t border-sand/10 py-24">
+    <img src="assets/foto-bg.jpg" alt="" class="section-bg-photo" onerror="this.style.display='none'" />
+    <div class="section-bg-overlay"></div>
+
+    <div class="section-content mx-auto max-w-6xl px-6">
+      <p class="text-xs tracking-[0.25em] text-sand uppercase">04 / Pengalaman Organisasi</p>
+      <h2 class="mt-4 font-serif text-4xl text-cream sm:text-5xl">
+        Kepemimpinan <span class="italic text-sand">&amp;</span> Kolaborasi
+      </h2>
+
+      <!-- 2 Baris x 3 Kartu sesuai CV -->
+      <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <!-- Peran 01 -->
+        <div class="flex flex-col justify-between rounded-2xl border border-sand/15 bg-charcoal/80 p-7 backdrop-blur-sm">
+          <div>
+            <p class="text-[11px] tracking-[0.2em] text-sand/80 uppercase">Peran 01 • 2026 – Sekarang</p>
+            <h3 class="mt-3 font-serif text-2xl text-cream">Menteri KOMINFO</h3>
+            <p class="mt-1 text-xs text-sand">BEM STMM Yogyakarta</p>
+            <p class="mt-4 text-sm leading-relaxed text-muted">
+              Memimpin dan mengoordinasikan pelaksanaan program kerja Kementerian KOMINFO,
+              mengawasi pengelolaan media informasi, publikasi, komunikasi organisasi, serta pengembangan media digital.
+            </p>
+          </div>
+          <p class="mt-6 border-t border-sand/10 pt-4 text-[10px] tracking-[0.2em] text-muted uppercase">
+            Komunikasi &amp; Informasi
+          </p>
+        </div>
+
+        <!-- Peran 02 -->
+        <div class="flex flex-col justify-between rounded-2xl border border-sand/15 bg-charcoal/80 p-7 backdrop-blur-sm">
+          <div>
+            <p class="text-[11px] tracking-[0.2em] text-sand/80 uppercase">Peran 02 • 2026 – Sekarang</p>
+            <h3 class="mt-3 font-serif text-2xl text-cream">Ketua IT</h3>
+            <p class="mt-1 text-xs text-sand">UKM ALINEA “MMTC” Yogyakarta</p>
+            <p class="mt-4 text-sm leading-relaxed text-muted">
+              Mengoordinasikan pengelolaan kebutuhan teknologi informasi organisasi, mengawasi pelaksanaan tugas divisi IT, serta mendukung pemeliharaan media digital.
+            </p>
+          </div>
+          <p class="mt-6 border-t border-sand/10 pt-4 text-[10px] tracking-[0.2em] text-muted uppercase">
+            Teknologi &amp; Teknis
+          </p>
+        </div>
+
+        <!-- Peran 03 -->
+        <div class="flex flex-col justify-between rounded-2xl border border-sand/15 bg-charcoal/80 p-7 backdrop-blur-sm">
+          <div>
+            <p class="text-[11px] tracking-[0.2em] text-sand/80 uppercase">Peran 03 • Februari 2026</p>
+            <h3 class="mt-3 font-serif text-2xl text-cream">Ketua PDD</h3>
+            <p class="mt-1 text-xs text-sand">INAUGURASI STMM</p>
+            <p class="mt-4 text-sm leading-relaxed text-muted">
+              Memimpin koordinasi tim publikasi, dekorasi, dan dokumentasi, mengatur pembagian tugas serta kebutuhan visual, dan mengawasi dokumentasi/publikasi acara.
+            </p>
+          </div>
+          <p class="mt-6 border-t border-sand/10 pt-4 text-[10px] tracking-[0.2em] text-muted uppercase">
+            Publikasi, Dekorasi &amp; Dokumentasi
+          </p>
+        </div>
+
+        <!-- Peran 04 -->
+        <div class="flex flex-col justify-between rounded-2xl border border-sand/15 bg-charcoal/80 p-7 backdrop-blur-sm">
+          <div>
+            <p class="text-[11px] tracking-[0.2em] text-sand/80 uppercase">Peran 04 • Agustus 2026</p>
+            <h3 class="mt-3 font-serif text-2xl text-cream">Divisi IT</h3>
+            <p class="mt-1 text-xs text-sand">Panitia Ospek PKKMB STMM Yogyakarta</p>
+            <p class="mt-4 text-sm leading-relaxed text-muted">
+              Mendukung kebutuhan teknis dan operasional teknologi informasi selama kegiatan serta memastikan kesiapan perangkat dan sistem pendukung acara.
+            </p>
+          </div>
+          <p class="mt-6 border-t border-sand/10 pt-4 text-[10px] tracking-[0.2em] text-muted uppercase">
+            Operasional &amp; Sistem
+          </p>
+        </div>
+
+        <!-- Peran 05 -->
+        <div class="flex flex-col justify-between rounded-2xl border border-sand/15 bg-charcoal/80 p-7 backdrop-blur-sm">
+          <div>
+            <p class="text-[11px] tracking-[0.2em] text-sand/80 uppercase">Peran 05 • 2025 – 2026</p>
+            <h3 class="mt-3 font-serif text-2xl text-cream">Staff Ahli KOMINFO</h3>
+            <p class="mt-1 text-xs text-sand">BEM STMM Yogyakarta</p>
+            <p class="mt-4 text-sm leading-relaxed text-muted">
+              Mendukung pelaksanaan program kerja Kementerian KOMINFO, berkontribusi dalam pengelolaan media informasi, serta membantu pengembangan media digital.
+            </p>
+          </div>
+          <p class="mt-6 border-t border-sand/10 pt-4 text-[10px] tracking-[0.2em] text-muted uppercase">
+            Media Digital
+          </p>
+        </div>
+
+        <!-- Peran 06 -->
+        <div class="flex flex-col justify-between rounded-2xl border border-sand/15 bg-charcoal/80 p-7 backdrop-blur-sm">
+          <div>
+            <p class="text-[11px] tracking-[0.2em] text-sand/80 uppercase">Peran 06 • 2024</p>
+            <h3 class="mt-3 font-serif text-2xl text-cream">Staff Muda KOMINFO</h3>
+            <p class="mt-1 text-xs text-sand">BEM STMM Yogyakarta</p>
+            <p class="mt-4 text-sm leading-relaxed text-muted">
+              Membantu pelaksanaan program kerja Kementerian KOMINFO dan berpartisipasi dalam pengelolaan informasi serta kebutuhan media organisasi.
+            </p>
+          </div>
+          <p class="mt-6 border-t border-sand/10 pt-4 text-[10px] tracking-[0.2em] text-muted uppercase">
+            Komunikasi Organisasi
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 05 / KONTAK ================= -->
+  <section id="kontak" class="section-bg border-t border-sand/10 py-28">
+    <img src="assets/foto-bg.jpg" alt="" class="section-bg-photo" onerror="this.style.display='none'" />
+    <div class="section-bg-overlay"></div>
+
+    <div class="section-content mx-auto max-w-4xl px-6 text-center">
+      <p class="text-xs tracking-[0.25em] text-sand uppercase">05 / Kontak</p>
+      <h2 class="mt-6 font-serif text-4xl leading-tight text-cream sm:text-5xl md:text-6xl">
+        Mari berkolaborasi untuk <span class="italic text-sand">proyek berikutnya.</span>
+      </h2>
+      <p class="mx-auto mt-6 max-w-xl text-base text-muted">
+        Terbuka untuk kesempatan <strong class="text-cream">magang</strong>,
+        <strong class="text-cream">proyek freelance</strong>, dan kolaborasi produksi audiovisual di Yogyakarta maupun jarak jauh.
+      </p>
+
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <a
+          href="mailto:nailaofficial45@gmail.com"
+          class="rounded-full bg-cream px-8 py-3.5 text-sm font-medium text-obsidian transition hover:bg-sand"
+        >
+          Kirim Email
+        </a>
+        <a
+          href="https://wa.me/6287887613622"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-full border border-sand/30 px-8 py-3.5 text-sm font-medium text-cream transition hover:border-cream hover:bg-cream/10"
+        >
+          WhatsApp 
+        </a>
+        <a
+          href="https://instagram.com/shafiashnaila"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-full border border-sand/30 px-8 py-3.5 text-sm font-medium text-cream transition hover:border-cream hover:bg-cream/10"
+        >
+          Instagram 
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-sand/10 bg-obsidian py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-xs text-muted sm:flex-row">
+      <p>© 2026 Naila Shafi’a Indraswari Prianto. Yogyakarta, Indonesia.</p>
+      <a href="#hero" class="tracking-[0.2em] uppercase transition hover:text-cream">
+        Kembali ke Atas ↑
+      </a>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL DETAIL KARYA & EMBED VIDEO ================= -->
+  <div
+    id="projectModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+  >
+    <div class="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-sand/20 bg-charcoal shadow-2xl">
+      <button
+        id="closeModalBtn"
+        class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-sand/20 bg-obsidian/80 text-cream transition hover:bg-cream hover:text-obsidian"
+        aria-label="Tutup"
+      >
+        ✕
+      </button>
+
+      <!-- Area Video Embed (otomatis tersembunyi jika karya tidak punya video) -->
+      <div id="modalVideoWrapper" class="hidden aspect-video w-full bg-black">
+        <iframe
+          id="modalVideoFrame"
+          class="h-full w-full"
+          src=""
+          title="Video Karya"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <div class="p-8">
+        <div class="flex items-center justify-between text-[11px] tracking-[0.2em] text-sand uppercase">
+          <span id="modalRole"></span>
+          <span id="modalYear"></span>
+        </div>
+        <h3 id="modalTitle" class="mt-3 font-serif text-3xl text-cream"></h3>
+        <p id="modalDesc" class="mt-4 text-sm leading-relaxed text-muted"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DATA & SCRIPT ================= -->
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    mobileMenuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+    document.querySelectorAll(".mobile-link").forEach((link) => {
+      link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+    });
+
+    // =========================================================================
+    // DATA KARYA (Tinggal isi image & videoEmbed nanti!)
+    // - image: contoh "assets/podcast.jpg" (kosongkan "" jika belum ada gambar)
+    // - videoEmbed:
+    //   YouTube -> "https://www.youtube.com/embed/ID_VIDEO"
+    //   Drive   -> "https://drive.google.com/file/d/ID_FILE/preview"
+    //   Kosongkan "" jika tidak ada video (player otomatis disembunyikan)
+    // =========================================================================
+    const projects = [
+      {
+        title: 'FTV "Petak Umpet"',
+        shortTitle: 'FTV "Petak Umpet"',
+        category: "teknis",
+        categoryLabel: "Lighting & Teknis",
+        role: "Crew Lighting",
+        year: "Oktober 2026",
+        image: "assets/petak-umpet.jpeg",
+        videoEmbed: "",
+        desc: "Memasang stand dan unit lampu serta mengatur posisi pencahayaan sesuai kebutuhan adegan. Menghubungkan kabel dan sumber daya serta menyalakan dan mematikan peralatan lighting sesuai arahan Chief Lighting."
+      },
+      {
+        title: 'Podcast Radio "Out of Class"',
+        shortTitle: "Podcast Radio Out of Class",
+        category: "teknis",
+        categoryLabel: "Lighting & Teknis",
+        role: "Crew Lighting",
+        year: "Desember 2026",
+        image: "assets/podcast-radio.png",
+        videoEmbed: "https://www.youtube.com/embed/COKXU-Ysb0Q",
+        desc: "Memasang stand dan unit lampu untuk kebutuhan produksi podcast serta mengatur posisi pencahayaan. Menghubungkan kabel dan sumber daya serta menyalakan dan mematikan peralatan lighting sesuai arahan Chief Lighting."
+      },
+      {
+        title: 'Variety Show "Shine Media"',
+        shortTitle: 'Variety Show "Shine Media"',
+        category: "teknis",
+        categoryLabel: "Lighting & Teknis",
+        role: "Crew Lighting",
+        year: "April 2026",
+        image: "assets/shine-media.png",
+        videoEmbed: "https://www.youtube.com/embed/Ntcl_LSwx4w",
+        desc: "Memasang stand dan unit lampu serta mengatur posisi pencahayaan sesuai kebutuhan visual variety show. Menghubungkan kabel dan sumber daya serta menyalakan dan mematikan peralatan lighting sesuai arahan Chief Lighting."
+      },
+      {
+        title: 'Variety Show "Ini TV"',
+        shortTitle: 'Variety Show "Ini TV"',
+        category: "teknis",
+        categoryLabel: "Lighting & Teknis",
+        role: "Crew Lighting",
+        year: "Maret 2026",
+        image: "assets/ini-tv.png",
+        videoEmbed: "https://www.youtube.com/embed/CDEjwlIYRI4",
+        desc: "Memasang stand dan unit lampu untuk persiapan produksi studio serta mengatur posisi pencahayaan. Menghubungkan kabel dan sumber daya serta menyalakan dan mematikan peralatan lighting sesuai arahan Chief Lighting."
+      },
+      {
+        title: 'ILM Bullying "Bayangan di Balik Kertas"',
+        shortTitle: "Bayangan di Balik Kertas",
+        category: "kreatif",
+        categoryLabel: "Directing & Scriptwriting",
+        role: "Director & Script Writer",
+        year: "Desember 2026",
+        image: "assets/bayangan-dibalik.png",
+        videoEmbed: "https://drive.google.com/file/d/1ZPWugmhGNeB3nbbWi3NVgq6s5o7H43KN/preview",
+        desc: "Menyusun naskah dan mengembangkan konsep cerita sebagai dasar produksi. Mengarahkan proses produksi serta mengoordinasikan kebutuhan kreatif untuk merealisasikan konsep audiovisual."
+      },
+      {
+        title: 'Dokumenter "An Ode To Senium"',
+        shortTitle: "An Ode To Senium",
+        category: "teknis",
+        categoryLabel: "Lighting & Teknis",
+        role: "Camera Person & Lighting",
+        year: "November 2026",
+        image: "assets/an-ode.jpeg",
+        videoEmbed: "https://www.youtube.com/embed/YJ3BwTbAgq0",
+        desc: "Melakukan pengambilan gambar menggunakan kamera sesuai kebutuhan visual dokumenter. Membantu pemasangan stand dan unit lampu serta mengatur posisi pencahayaan."
+      },
+      {
+        title: 'Video Promosi UMKM "Kalura Secret Garden"',
+        shortTitle: "Kalura Secret Garden",
+        category: "teknis",
+        categoryLabel: "Lighting & Teknis",
+        role: "Assistant Camera & Lighting",
+        year: "Oktober 2026",
+        image: "assets/kalura-secret.png",
+        videoEmbed: "https://drive.google.com/file/d/1qcNlX7pCBrEn0qq-33yJuSKDbrpCkx-E/preview",
+        desc: "Membantu persiapan kamera dan kebutuhan pengambilan gambar selama produksi. Membantu pemasangan stand dan unit lampu, pengaturan posisi, serta persiapan kabel dan sumber daya lighting."
+      },
+      {
+        title: 'Short Movie "Cara Melupakan Mantan"',
+        shortTitle: "Cara Melupakan Mantan",
+        category: "kreatif",
+        categoryLabel: "Directing & Scriptwriting",
+        role: "Director",
+        year: "2025",
+        image: "assets/cara-melupakan.jpg",
+        videoEmbed: "",
+        desc: "Bertanggung jawab dalam mengarahkan proses produksi film pendek. Mengembangkan konsep penyutradaraan berdasarkan kebutuhan cerita."
+      },
+      {
+        title: 'Short Movie "Providebit"',
+        shortTitle: 'Short Movie "Providebit"',
+        category: "kreatif",
+        categoryLabel: "Directing & Scriptwriting",
+        role: "Producer",
+        year: "Oktober 2025",
+        image: "assets/providebit.jpeg",
+        videoEmbed: "",
+        desc: "Mengelola kebutuhan dan persiapan produksi film pendek. Mengoordinasikan aspek produksi agar pelaksanaan kegiatan berjalan sesuai perencanaan."
+      },
+      {
+        title: "Desain Aplikasi Mobile Computing",
+        shortTitle: "Desain Aplikasi Mobile Computing",
+        category: "digital",
+        categoryLabel: "UI/UX & Web",
+        role: "UI/UX Design Project",
+        year: "2026",
+        image: "assets/desain-aplikasi.png",
+        videoEmbed: "https://www.canva.com/design/DAHXT5fJrps/RB5bFMN1t96kWxkiNAK3sQ/view?embed",
+        desc: "Merancang tampilan antarmuka aplikasi berdasarkan kebutuhan proyek. Mengembangkan desain visual dan alur penggunaan aplikasi."
+      },
+      {
+        title: "Website BEM STMM Yogyakarta",
+        shortTitle: "Website BEM STMM Yogyakarta",
+        category: "digital",
+        categoryLabel: "UI/UX & Web",
+        role: "Website Designer",
+        year: "2026",
+        image: "assets/website-bem.png",
+        videoEmbed: "https://aksaranirmanakominfo.github.io/bemstmmykweb/",
+        desc: "Terlibat dalam perancangan dan pengembangan tampilan website organisasi. Membantu pengelolaan dan pemeliharaan website."
+      },
+      {
+        title: 'Company Profile BEM STMM YK "Bana Samata"',
+        shortTitle: 'Company Profile BEM STMM YK "Bana Samata"',
+        category: "kreatif",
+        categoryLabel: "Directing & Scriptwriting",
+        role: "Producer",
+        year: "2025",
+        image: "assets/compro-bana.png",
+        videoEmbed: "https://www.youtube.com/embed/teJiLJBkbGE",
+        desc: "Mengelola kebutuhan produksi, koordinasi tim, serta memastikan pelaksanaan pembuatan video company profile BEM Bana Samata berjalan sesuai rencana."
+      },
+      {
+        title: 'Company Profile BEM STMM YK "Aksara Nirmana"',
+        shortTitle: 'Companya Profile BEM STMM YK "Aksara Nirmana"',
+        category: "kreatif",
+        categoryLabel: "Directing & Scriptwriting",
+        role: "Script Writer",
+        year: "2026",
+        image: "assets/compro-aksara.png",
+        videoEmbed: "https://www.youtube.com/embed/xRkqLKNnzhs",
+        desc: "Menyusun naskah dan alur cerita untuk video company profile BEM Aksara Nirmana agar pesan dan identitas organisasi tersampaikan dengan jelas."
+      },
+      {
+        title: 'Short Movie "Satu Tahun Jadi Lebih Baik"',
+        shortTitle: "Satu Tahun Jadi Lebih Baik",
+        category: "kreatif",
+        categoryLabel: "Directing & Scriptwriting",
+        role: "Producer",
+        year: "2024",
+        image: "assets/satu-tahun.png",
+        videoEmbed: "https://www.instagram.com/reel/DEZzrNppuGW/embed",
+        desc: "Bertanggung jawab dalam perencanaan produksi, pengaturan jadwal, serta koordinasi antar divisi untuk kelancaran proses syuting film pendek."
+      },
+      {
+        title: "Podcast BEM",
+        shortTitle: "Podcast BEM",
+        category: "kreatif",
+        categoryLabel: "Directing & Scriptwriting",
+        role: "Unit Manager",
+        year: "2025",
+        image: "assets/podcast-bem.png",
+        videoEmbed: "https://www.youtube.com/embed/-Slf3XtcEXo",
+        desc: "Mengatur operasional lokasi, kebutuhan logistik, serta kelancaran teknis selama pelaksanaan produksi program podcast BEM."
+      },
+      {
+        title: 'Iklan Komersial "HengHwa Mieswa"',
+        shortTitle: 'Iklan Komersial "HengHwa Mieswa"',
+        category: "kreatif",
+        categoryLabel: "Directing & Scriptwriting",
+        role: "Producer",
+        year: "2025",
+        image: "assets/iklan-mie.jpeg",
+        videoEmbed: "https://www.instagram.com/reel/DKBwu_CJmyX/embed",
+        desc: "Mengelola perencanaan produksi, penyusunan jadwal, kebutuhan logistik, serta koordinasi tim untuk memastikan proses pembuatan iklan komersial berjalan lancar sesuai target."
+      }
+    ];
+
+    const projectsGrid = document.getElementById("projectsGrid");
+    const projectModal = document.getElementById("projectModal");
+    const modalVideoWrapper = document.getElementById("modalVideoWrapper");
+    const modalVideoFrame = document.getElementById("modalVideoFrame");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    function renderProjects(filter = "semua") {
+      projectsGrid.innerHTML = "";
+      const filtered =
+        filter === "semua" ? projects : projects.filter((p) => p.category === filter);
+
+      filtered.forEach((project) => {
+        const card = document.createElement("article");
+        card.className =
+          "group cursor-pointer overflow-hidden rounded-2xl border border-sand/15 bg-charcoal/85 transition hover:border-sand/40";
+
+            // Jika ada gambar, tampilkan utuh sesuai rasio aslinya (tanpa terpotong)
+        const mediaContent = project.image
+          ? `<img src="${project.image}" alt="${project.title}" class="h-auto w-full object-contain transition duration-500 group-hover:scale-[1.02]" />`
+          : `<div class="flex h-60 w-full items-center justify-center"><span class="px-6 text-center font-serif text-xl text-cream/90 transition group-hover:text-sand">${project.shortTitle}</span></div>`;
+
+        card.innerHTML = `
+          <div class="relative flex w-full items-center justify-center overflow-hidden bg-obsidian">
+            <span class="absolute top-4 left-4 z-10 rounded-full border border-sand/25 bg-obsidian/80 px-3 py-1 text-[10px] tracking-[0.15em] text-sand uppercase backdrop-blur-sm">
+              ${project.categoryLabel}
+            </span>
+            ${mediaContent}
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between text-[11px] tracking-[0.2em] text-sand/80 uppercase">
+              <span>${project.role}</span>
+              <span>${project.year}</span>
+            </div>
+            <h3 class="mt-2 font-serif text-2xl text-cream transition group-hover:text-sand">
+              ${project.title}
+            </h3>
+            <p class="mt-3 line-clamp-2 text-sm leading-relaxed text-muted">
+              ${project.desc}
+            </p>
+          </div>
+        `;
+
+        card.addEventListener("click", () => openModal(project));
+        projectsGrid.appendChild(card);
+      });
+    }
+
+    function openModal(project) {
+      document.getElementById("modalRole").textContent = project.role;
+      document.getElementById("modalYear").textContent = project.year;
+      document.getElementById("modalTitle").textContent = project.title;
+      document.getElementById("modalDesc").textContent = project.desc;
+
+      if (project.videoEmbed && project.videoEmbed.trim() !== "") {
+        modalVideoFrame.src = project.videoEmbed;
+        modalVideoWrapper.classList.remove("hidden");
+      } else {
+        modalVideoFrame.src = "";
+        modalVideoWrapper.classList.add("hidden");
+      }
+
+      projectModal.classList.remove("hidden");
+      projectModal.classList.add("flex");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closeModal() {
+      projectModal.classList.add("hidden");
+      projectModal.classList.remove("flex");
+      modalVideoFrame.src = ""; // hentikan video saat modal ditutup
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    closeModalBtn.addEventListener("click", closeModal);
+    projectModal.addEventListener("click", (e) => {
+      if (e.target === projectModal) closeModal();
+    });
+
+    // Filter Buttons Logic
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => {
+          b.className =
+            "filter-btn rounded-full border border-sand/25 px-5 py-2 text-[11px] tracking-[0.15em] text-cream uppercase transition hover:border-cream";
+        });
+        btn.className =
+          "filter-btn rounded-full bg-cream px-5 py-2 text-[11px] font-medium tracking-[0.15em] text-obsidian uppercase transition";
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Render awal
+    renderProjects();
+  </script>
+</body>
+</html>
